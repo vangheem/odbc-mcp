@@ -1,0 +1,5 @@
+src/odbc_mcp.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
