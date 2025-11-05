@@ -23,26 +23,8 @@ tidy:
 check:
 	$(UV_PREFIX) ruff check .
 
-.PHONY: test
-test:
-	@echo "Running tests..."
-	$(UV_PREFIX) pytest tests/ --cov=src --cov-report=term-missing --cov-report=html --cov-report=xml
-	@echo "Tests completed."
-
 .PHONY: sample-db
 sample-db:
 	@echo "Creating sample SQLite database..."
 	$(UV_PREFIX) python create_sample_db.py
 	@echo "Sample database created. Use the connection string shown above in your .env file."
-
-.PHONY: clean
-clean:
-	@echo "Cleaning up build artifacts..."
-	rm -rf build/
-	rm -rf dist/
-	rm -rf *.egg-info/
-	rm -rf .pytest_cache/
-	rm -rf htmlcov/
-	find . -type f -name "*.pyc" -delete
-	find . -type d -name "__pycache__" -delete
-	@echo "Clean completed."
